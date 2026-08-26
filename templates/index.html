@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureHybridRAG - Document Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SecureHybridRAG</h1>
+            <p class="subtitle">Role-aware policy search & grounded question answering</p>
+        </header>
+
+        <main>
+            <div id="error-alert" class="error-message"></div>
+
+            <section class="search-form">
+                <form id="rag-form">
+                    <div class="form-group">
+                        <label for="role-select">Demo Role (Controls policy visibility)</label>
+                        <div class="input-row">
+                            <select id="role-select" name="role">
+                                <option value="support">Customer Support Officer</option>
+                                <option value="compliance">Compliance Manager</option>
+                            </select>
+                            <input type="text" id="query-input" name="q" placeholder="Ask a policy question..." required autocomplete="off">
+                            <button type="submit" id="submit-btn">Ask</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section id="results" class="result-container">
+                <div class="answer-card">
+                    <div class="answer-header">
+                        <span class="answer-title">Answer</span>
+                        <span id="generation-mode" class="mode-badge">Gemini</span>
+                    </div>
+                    <div class="answer-body" id="answer-text">
+                        Answer text will load here.
+                    </div>
+                </div>
+
+                <!-- Transparency Section -->
+                <details>
+                    <summary>Retrieval transparency & metadata</summary>
+                    <div class="details-content">
+                        <div class="details-grid">
+                            <div class="details-label">Selected Role:</div>
+                            <div id="meta-role">Customer Support Officer</div>
+                            
+                            <div class="details-label">Method:</div>
+                            <div>Hybrid (BM25 + Dense Embeddings)</div>
+                            
+                            <div class="details-label">Fusion:</div>
+                            <div>Reciprocal Rank Fusion (RRF)</div>
+                            
+                            <div class="details-label">Top K:</div>
+                            <div>3</div>
+                        </div>
+                    </div>
+                </details>
+
+                <h2>Authorized retrieved evidence</h2>
+                <div id="evidence-list" class="evidence-list">
+                    <!-- Evidence cards will load here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
