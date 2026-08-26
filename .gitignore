@@ -1,0 +1,5 @@
+.env
+.env.*
+!.env.example
+data/audit_logs/
+__pycache__/
